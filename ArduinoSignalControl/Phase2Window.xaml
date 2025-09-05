@@ -1,0 +1,170 @@
+﻿<Window x:Class="ArduinoSignalControl.Phase2Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pulse Train" Height="550" Width="1350"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Panel: Mode Selection + Checkboxes -->
+                <StackPanel Grid.Column="0" Orientation="Vertical" VerticalAlignment="Top">
+                    <TextBlock Text="Select Pulse Train Mode:" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="PulseModeComboBox" Width="150" SelectedIndex="0" SelectionChanged="PulseModeComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Mode 1 - 2 Pulses"/>
+                        <ComboBoxItem Content="Mode 2 - 4 Pulses"/>
+                        <ComboBoxItem Content="Mode 3 - 5 Pulses"/>
+                    </ComboBox>
+
+                    <CheckBox x:Name="ChkUseEqualFreq"
+                              Content="Use Equal Frequencies"
+                              Margin="0,5"
+                              Checked="ChkUseEqualFreq_Checked"
+                              Unchecked="ChkUseEqualFreq_Unchecked"/>
+                    <TextBlock Text="Total Pulse Train Frequency (Hz):"
+                               Name="LblTotalFreq"
+                               Margin="0,5"
+                               Visibility="Collapsed"/>
+                    <TextBox x:Name="CommonFreq"
+                             Text="60"
+                             Width="120"
+                             Margin="0,2"
+                             Visibility="Collapsed"/>
+                    <Button x:Name="BtnEqualizeFreq"
+                            Content="Equalize"
+                            Width="100"
+                            Margin="0,5"
+                            Click="BtnEqualizeFreq_Click"
+                            Visibility="Collapsed"/>
+
+                    <CheckBox x:Name="EnableLeadLagCheckbox"
+                              Content="Enable Lead/Lag"
+                              Margin="0,15,0,0"
+                              Checked="EnableLeadLagCheckbox_Checked"
+                              Unchecked="EnableLeadLagCheckbox_Unchecked"/>
+
+                    <CheckBox x:Name="EnableAngleCheckbox"
+                              Content="Enable Angle"
+                              Margin="0,5"
+                              Checked="EnableAngleCheckbox_Checked"
+                              Unchecked="EnableAngleCheckbox_Unchecked"/>
+
+                    <CheckBox x:Name="InvertCheckbox"
+                              Content="Invert"
+                              Margin="0,5"
+                              Checked="ChkInvertAll_Checked"
+                              Unchecked="ChkInvertAll_Unchecked"/>
+                </StackPanel>
+
+                <!-- Vertical Separators -->
+                <Rectangle Grid.Column="3" Fill="Black" Width="2"/>
+                <Rectangle Grid.Column="5" Fill="Black" Width="2"/>
+                <Rectangle Grid.Column="7" Fill="Black" Width="2"/>
+                <Rectangle Grid.Column="9" Fill="Black" Width="2"/>
+
+                <!-- Pulse 1 -->
+                <StackPanel Grid.Column="2" Orientation="Vertical" VerticalAlignment="Top" x:Name="Pulse1Panel">
+                    <TextBlock Text="Pulse 1" FontWeight="Bold" Margin="0,5"/>
+                    <TextBlock Text="Amplitude (V):"/>
+                    <TextBox x:Name="Amp1" Text="2.3" Margin="0,2"/>
+                    <TextBlock Text="Duty (%)"/>
+                    <TextBox x:Name="Duty1" Text="40" Margin="0,2"/>
+                    <TextBlock Text="Freq (Hz)"/>
+                    <TextBox x:Name="Freq1" Text="20" Margin="0,2"/>
+                    <TextBlock Text="Lead/Lag (-0.5-0.5)"/>
+                    <TextBox x:Name="LeadLag1" Text="0" Margin="0,2" IsEnabled="False"/>
+                    <TextBlock Text="Angle (°)"/>
+                    <TextBox x:Name="Angle1" Text="0.0" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Pulse 2 -->
+                <StackPanel Grid.Column="4" Orientation="Vertical" VerticalAlignment="Top" x:Name="Pulse2Panel">
+                    <TextBlock Text="Pulse 2" FontWeight="Bold" Margin="0,5"/>
+                    <TextBlock Text="Amplitude (V):"/>
+                    <TextBox x:Name="Amp2" Text="2.0" Margin="0,2"/>
+                    <TextBlock Text="Duty (%)"/>
+                    <TextBox x:Name="Duty2" Text="40" Margin="0,2"/>
+                    <TextBlock Text="Freq (Hz)"/>
+                    <TextBox x:Name="Freq2" Text="20" Margin="0,2"/>
+                    <TextBlock Text="Lead/Lag (-0.5-0.5)"/>
+                    <TextBox x:Name="LeadLag2" Text="0" Margin="0,2" IsEnabled="False"/>
+                    <TextBlock Text="Angle (°)"/>
+                    <TextBox x:Name="Angle2" Text="0.0" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Pulse 3 -->
+                <StackPanel Grid.Column="6" Orientation="Vertical" VerticalAlignment="Top" x:Name="Pulse3Panel">
+                    <TextBlock Text="Pulse 3" FontWeight="Bold" Margin="0,5"/>
+                    <TextBlock Text="Amplitude (V):"/>
+                    <TextBox x:Name="Amp3" Text="2.0" Margin="0,2"/>
+                    <TextBlock Text="Duty (%)"/>
+                    <TextBox x:Name="Duty3" Text="40" Margin="0,2"/>
+                    <TextBlock Text="Freq (Hz)"/>
+                    <TextBox x:Name="Freq3" Text="20" Margin="0,2"/>
+                    <TextBlock Text="Lead/Lag (-0.5-0.5)"/>
+                    <TextBox x:Name="LeadLag3" Text="0" Margin="0,2" IsEnabled="False"/>
+                    <TextBlock Text="Angle (°)"/>
+                    <TextBox x:Name="Angle3" Text="0.0" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Pulse 4 -->
+                <StackPanel Grid.Column="8" Orientation="Vertical" VerticalAlignment="Top" x:Name="Pulse4Panel">
+                    <TextBlock Text="Pulse 4" FontWeight="Bold" Margin="0,5"/>
+                    <TextBlock Text="Amplitude (V):"/>
+                    <TextBox x:Name="Amp4" Text="2.0" Margin="0,2"/>
+                    <TextBlock Text="Duty (%)"/>
+                    <TextBox x:Name="Duty4" Text="40" Margin="0,2"/>
+                    <TextBlock Text="Freq (Hz)"/>
+                    <TextBox x:Name="Freq4" Text="20" Margin="0,2"/>
+                    <TextBlock Text="Lead/Lag (-0.5-0.5)"/>
+                    <TextBox x:Name="LeadLag4" Text="0" Margin="0,2" IsEnabled="False"/>
+                    <TextBlock Text="Angle (°)"/>
+                    <TextBox x:Name="Angle4" Text="0.0" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Pulse 5 -->
+                <StackPanel Grid.Column="10" Orientation="Vertical" VerticalAlignment="Top" x:Name="Pulse5Panel" Visibility="Collapsed">
+                    <TextBlock Text="Pulse 5" FontWeight="Bold" Margin="0,5"/>
+                    <TextBlock Text="Amplitude (V):"/>
+                    <TextBox x:Name="Amp5" Text="2.0" Margin="0,2"/>
+                    <TextBlock Text="Duty (%)"/>
+                    <TextBox x:Name="Duty5" Text="40" Margin="0,2"/>
+                    <TextBlock Text="Freq (Hz)"/>
+                    <TextBox x:Name="Freq5" Text="20" Margin="0,2"/>
+                    <TextBlock Text="Lead/Lag (-0.5-0.5)"/>
+                    <TextBox x:Name="LeadLag5" Text="0" Margin="0,2" IsEnabled="False"/>
+                    <TextBlock Text="Angle (°)"/>
+                    <TextBox x:Name="Angle5" Text="0.0" Margin="0,2" IsEnabled="False"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Horizontal Line -->
+            <Rectangle Grid.Row="1" Grid.ColumnSpan="11" Height="2" Fill="Black" VerticalAlignment="Center" Margin="0,10"/>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="2" Grid.ColumnSpan="11" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+                <Button Content="← Back" Width="100" Margin="10,0" Click="BackToMain"/>
+                <Button Content="Send" Width="100" Margin="10,0" Click="SendToArduino"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

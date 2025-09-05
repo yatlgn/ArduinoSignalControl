@@ -1,0 +1,57 @@
+﻿<Window x:Class="ArduinoSignalControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Arduino Signal Control" Height="450" Width="586"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Green blinking animation -->
+        <Storyboard x:Key="BlinkGreen">
+            <ColorAnimation 
+                Storyboard.TargetName="ConnectionStatusIndicator" 
+                Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)"
+                From="Green" To="LightGreen" Duration="0:0:0.8" AutoReverse="True" RepeatBehavior="Forever"/>
+        </Storyboard>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <StackPanel>
+            <!-- Warning Text, initially hidden -->
+            <TextBlock x:Name="ArduinoWarningText" Text="⚠️ Sadece Arduino Due ile kullanılabilir" 
+           Foreground="Red" FontWeight="Bold" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+
+            <!-- Top bar: status light + text + buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10" VerticalAlignment="Center">
+                <Ellipse x:Name="ConnectionStatusIndicator" Width="20" Height="20" Stroke="Black" StrokeThickness="1" VerticalAlignment="Center" Margin="0,0,5,0">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="Red"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+
+                <TextBlock x:Name="ConnectionStatusText" Text="Disconnected" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,10,0"/>
+
+                <Button Content="Connection" Click="ConnectionButton_Click" Margin="0,0,10,0" Height="30" Width="100"/>
+                <Button Content="Pulse Train" Click="PulseTrain_Click" Height="30" Width="100"/>
+
+              
+                <Button Content="Sinus" Click="Sinus_Click" Height="30" Width="100" Margin="10,0,0,0"/>
+
+                <Button x:Name="ToggleSerialButton" Content="Open Serial" Click="ToggleSerialButton_Click" Height="30" Width="100" Margin="10,0,0,0"/>
+            </StackPanel>
+
+            <!-- Port Selection Panel -->
+            <StackPanel x:Name="PortSelectionPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                <TextBlock Text="Select COM Port:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="PortComboBox" Width="150" Margin="0,0,0,5"/>
+                <Button Content="Upload Sketch" Width="160" Click="UploadSketch_Click"/>
+                <TextBlock x:Name="UploadStatusText" Margin="0,10,0,0" Foreground="Blue" Visibility="Collapsed"/>
+
+                <!-- Live console output -->
+                <TextBox x:Name="UploadOutputTextBox" Height="150" Margin="0,10,0,0"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                         IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
